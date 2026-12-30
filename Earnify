@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earnify</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #100B20;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  padding-bottom: 100px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 28px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#A855F7,#6D28D9);
+  border-radius: 15px;
+  font-size: 25px;
+}
+
+.header h1 {
+  font-size: 25px;
+}
+
+.header p {
+  color: #A99BC5;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.balance {
+  background: linear-gradient(135deg,#873CF5,#432078);
+  border-radius: 22px;
+  padding: 24px;
+  margin-bottom: 20px;
+  animation: show .7s ease;
+}
+
+.balance small {
+  color: #E5D5FF;
+}
+
+.balance h2 {
+  font-size: 36px;
+  margin: 13px 0;
+}
+
+.balance p {
+  font-size: 12px;
+  color: #E5D5FF;
+}
+
+.section-title {
+  font-size: 19px;
+  margin: 25px 0 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.card {
+  background: #211735;
+  border: 1px solid #392750;
+  border-radius: 17px;
+  padding: 18px 13px;
+  animation: show .8s ease;
+}
+
+.card .emoji {
+  font-size: 26px;
+}
+
+.card h3 {
+  font-size: 14px;
+  margin: 12px 0 6px;
+}
+
+.card p {
+  color: #A99BC5;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.task {
+  background: #211735;
+  border: 1px solid #392750;
+  border-radius: 16px;
+  padding: 17px;
+  margin-bottom: 12px;
+}
+
+.task p {
+  color: #A99BC5;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.btn {
+  background: #843DF0;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  width: 100%;
+  margin-top: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn:active {
+  transform: scale(.96);
+}
+
+.nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #1B122B;
+  border-top: 1px solid #392750;
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 5px;
+}
+
+.nav span {
+  font-size: 12px;
+  color: #BBA8DB;
+}
+
+.nav span:first-child {
+  color: #B47AFF;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="logo">⚡</div>
+  <div>
+    <h1>Earnify</h1>
+    <p>TASK • REWARDS • COMMUNITY</p>
+  </div>
+</header>
+
+<section class="balance">
+  <small>MY BALANCE</small>
+  <h2>0 EP</h2>
+  <p>Welcome to your earning dashboard!</p>
+</section>
+
+<h3 class="section-title">Explore Earnify</h3>
+
+<div class="grid">
+  <div class="card">
+    <div class="emoji">🎯</div>
+    <h3>Daily Tasks</h3>
+    <p>Complete daily activities.</p>
+  </div>
+
+  <div class="card">
+    <div class="emoji">🎬</div>
+    <h3>Watch Ads</h3>
+    <p>Discover reward opportunities.</p>
+  </div>
+
+  <div class="card">
+    <div class="emoji">👥</div>
+    <h3>Referral</h3>
+    <p>Invite your friends.</p>
+  </div>
+
+  <div class="card">
+    <div class="emoji">💎</div>
+    <h3>My Rewards</h3>
+    <p>Explore your rewards.</p>
+  </div>
+</div>
+
+<h3 class="section-title">Featured Tasks</h3>
+
+<div class="task">
+  <h3>🌟 Welcome Task</h3>
+  <p>Welcome to the Earnify community.</p>
+  <button class="btn" onclick="alert('Task feature coming soon!')">
+    Explore Task
+  </button>
+</div>
+
+<div class="task">
+  <h3>🎁 Daily Reward</h3>
+  <p>Check out your daily reward section.</p>
+  <button class="btn" onclick="alert('Daily reward coming soon!')">
+    View Reward
+  </button>
+</div>
+
+<nav class="nav">
+  <span>⌂ Home</span>
+  <span>▤ Tasks</span>
+  <span>◈ Wallet</span>
+  <span>♙ Profile</span>
+</nav>
+
+</body>
+</html>
