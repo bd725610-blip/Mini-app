@@ -1,134 +1,241 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Earnify</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;color:#fff;background:linear-gradient(135deg,#12002f,#3b0066,#001f4d);background-size:300% 300%;animation:bg 8s infinite alternate;min-height:100vh;padding:18px}
-@keyframes bg{from{background-position:0% 50%}to{background-position:100% 50%}}
-.card{background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:up .6s ease}
-@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-h1{margin:0;font-size:34px}.gold{color:#ffd54a}.big{font-size:42px;font-weight:bold}
-button{width:100%;border:0;border-radius:16px;padding:15px;margin:8px 0;font-size:17px;font-weight:bold;color:#111;background:linear-gradient(90deg,#ffd54a,#ff8a00);cursor:pointer}
-button:active{transform:scale(.98)}
-input,select{width:100%;padding:13px;margin:7px 0;border-radius:13px;border:0;font-size:16px}
-.task{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(0,0,0,.25);padding:13px;border-radius:16px;margin:10px 0}
-.task button{width:auto;padding:10px 14px}
-.hidden{display:none}.small{opacity:.85;font-size:14px}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #100B20;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  padding-bottom: 100px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 28px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#A855F7,#6D28D9);
+  border-radius: 15px;
+  font-size: 25px;
+}
+
+.header h1 {
+  font-size: 25px;
+}
+
+.header p {
+  color: #A99BC5;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.balance {
+  background: linear-gradient(135deg,#873CF5,#432078);
+  border-radius: 22px;
+  padding: 24px;
+  margin-bottom: 20px;
+  animation: show .7s ease;
+}
+
+.balance small {
+  color: #E5D5FF;
+}
+
+.balance h2 {
+  font-size: 36px;
+  margin: 13px 0;
+}
+
+.balance p {
+  font-size: 12px;
+  color: #E5D5FF;
+}
+
+.section-title {
+  font-size: 19px;
+  margin: 25px 0 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.card {
+  background: #211735;
+  border: 1px solid #392750;
+  border-radius: 17px;
+  padding: 18px 13px;
+  animation: show .8s ease;
+}
+
+.card .emoji {
+  font-size: 26px;
+}
+
+.card h3 {
+  font-size: 14px;
+  margin: 12px 0 6px;
+}
+
+.card p {
+  color: #A99BC5;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.task {
+  background: #211735;
+  border: 1px solid #392750;
+  border-radius: 16px;
+  padding: 17px;
+  margin-bottom: 12px;
+}
+
+.task p {
+  color: #A99BC5;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.btn {
+  background: #843DF0;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  width: 100%;
+  margin-top: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn:active {
+  transform: scale(.96);
+}
+
+.nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #1B122B;
+  border-top: 1px solid #392750;
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 5px;
+}
+
+.nav span {
+  font-size: 12px;
+  color: #BBA8DB;
+}
+
+.nav span:first-child {
+  color: #B47AFF;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 </style>
 </head>
+
 <body>
-<h1>💰 Earn<span class="gold">ify</span></h1>
-<p id="welcome">Loading...</p>
 
-<div class="card">
-<div class="small">Your Balance</div>
-<div class="big"><span id="points">0</span> ⭐</div>
-<button id="adBtn">▶ Watch Ad +10 ⭐</button>
-<p class="small" id="adText">Adsgram pore jora hobe, apatoto test ad.</p>
+<header class="header">
+  <div class="logo">⚡</div>
+  <div>
+    <h1>Earnify</h1>
+    <p>TASK • REWARDS • COMMUNITY</p>
+  </div>
+</header>
+
+<section class="balance">
+  <small>MY BALANCE</small>
+  <h2>0 EP</h2>
+  <p>Welcome to your earning dashboard!</p>
+</section>
+
+<h3 class="section-title">Explore Earnify</h3>
+
+<div class="grid">
+  <div class="card">
+    <div class="emoji">🎯</div>
+    <h3>Daily Tasks</h3>
+    <p>Complete daily activities.</p>
+  </div>
+
+  <div class="card">
+    <div class="emoji">🎬</div>
+    <h3>Watch Ads</h3>
+    <p>Discover reward opportunities.</p>
+  </div>
+
+  <div class="card">
+    <div class="emoji">👥</div>
+    <h3>Referral</h3>
+    <p>Invite your friends.</p>
+  </div>
+
+  <div class="card">
+    <div class="emoji">💎</div>
+    <h3>My Rewards</h3>
+    <p>Explore your rewards.</p>
+  </div>
 </div>
 
-<div class="card">
-<h2>🎯 Tasks For You</h2>
-<div id="tasks">Loading tasks...</div>
+<h3 class="section-title">Featured Tasks</h3>
+
+<div class="task">
+  <h3>🌟 Welcome Task</h3>
+  <p>Welcome to the Earnify community.</p>
+  <button class="btn" onclick="alert('Task feature coming soon!')">
+    Explore Task
+  </button>
 </div>
 
-<div class="card">
-<h2>💸 Withdraw</h2>
-<input id="wallet" placeholder="Bkash / Nagad number">
-<input id="amount" type="number" placeholder="Points amount">
-<button id="withdrawBtn">Request Withdraw</button>
+<div class="task">
+  <h3>🎁 Daily Reward</h3>
+  <p>Check out your daily reward section.</p>
+  <button class="btn" onclick="alert('Daily reward coming soon!')">
+    View Reward
+  </button>
 </div>
 
-<div class="card hidden" id="admin">
-<h2>👑 Admin Panel</h2>
-<input id="tTitle" placeholder="Task title">
-<input id="tLink" placeholder="Task link https://...">
-<input id="tReward" type="number" placeholder="Reward points">
-<select id="tType">
-<option value="all">Sob user er jonno</option>
-<option value="one">Alada ekjon user er jonno</option>
-</select>
-<input id="tUser" placeholder="Oi user er Telegram ID">
-<button id="addTask">Add Task</button>
-<h3>All Users</h3>
-<div id="users"></div>
-<h3>Withdraw Requests</h3>
-<div id="withdraws"></div>
-</div>
+<nav class="nav">
+  <span>⌂ Home</span>
+  <span>▤ Tasks</span>
+  <span>◈ Wallet</span>
+  <span>♙ Profile</span>
+</nav>
 
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,doc,getDoc,setDoc,updateDoc,increment,collection,addDoc,onSnapshot,query,where,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig={apiKey:"AIzaSyCSlQrfUQgB3O0oDs4x8Y7iofs_pIvOTHI",authDomain:"earnify-de5ee.firebaseapp.com",projectId:"earnify-de5ee",storageBucket:"earnify-de5ee.firebasestorage.app",messagingSenderId:"69918524290",appId:"1:69918524290:web:f22ad5ecde8670fc4d859b"};
-const db=getFirestore(initializeApp(firebaseConfig));
-const ADMIN_ID="8465719077";
-const tg=window.Telegram.WebApp; tg.expand();
-const user=tg.initDataUnsafe.user || {id:ADMIN_ID,first_name:"Admin"};
-const uid=String(user.id);
-document.getElementById("welcome").innerText="Hello, "+user.first_name+" 👋 ID: "+uid;
-
-const userRef=doc(db,"users",uid);
-if(!(await getDoc(userRef)).exists()) await setDoc(userRef,{name:user.first_name,points:0,created:serverTimestamp()});
-onSnapshot(userRef,s=>document.getElementById("points").innerText=s.data()?.points||0);
-
-document.getElementById("adBtn").onclick=async e=>{
-  e.target.disabled=true; let n=5;
-  const t=setInterval(()=>{e.target.innerText="Ad cholche... "+n--; if(n<0){clearInterval(t);e.target.innerText="▶ Watch Ad +10 ⭐";e.target.disabled=false;updateDoc(userRef,{points:increment(10)});}},1000);
-};
-
-function showTasks(list){
-  const box=document.getElementById("tasks"); box.innerHTML=list.length?"":"Kono task nai ekhono.";
-  list.forEach(t=>{
-    const d=document.createElement("div"); d.className="task";
-    d.innerHTML=`<div><b>${t.title}</b><br><span class="gold">+${t.reward} ⭐</span></div>`;
-    const b=document.createElement("button"); b.innerText="Do";
-    b.onclick=async()=>{
-      if(t.link) window.open(t.link,"_blank");
-      const cRef=doc(db,"completions",uid+"_"+t.id);
-      if((await getDoc(cRef)).exists()) return alert("Ei task agei korecho");
-      await setDoc(cRef,{uid,taskId:t.id,time:serverTimestamp()});
-      await updateDoc(userRef,{points:increment(Number(t.reward))});
-      alert("Point jog hoise ⭐");
-    };
-    d.appendChild(b); box.appendChild(d);
-  });
-}
-let allTasks=[],myTasks=[];
-const render=()=>showTasks([...allTasks,...myTasks]);
-onSnapshot(collection(db,"tasks"),s=>{allTasks=s.docs.map(d=>({id:d.id,...d.data()}));render();});
-onSnapshot(query(collection(db,"personalTasks"),where("userId","==",uid)),s=>{myTasks=s.docs.map(d=>({id:d.id,...d.data()}));render();});
-
-document.getElementById("withdrawBtn").onclick=async()=>{
-  const wallet=document.getElementById("wallet").value, amount=Number(document.getElementById("amount").value);
-  if(!wallet||!amount) return alert("Number ar amount dao");
-  await addDoc(collection(db,"withdraws"),{uid,name:user.first_name,wallet,amount,status:"pending",time:serverTimestamp()});
-  alert("Withdraw request pathano hoise");
-};
-
-if(uid===ADMIN_ID){
-  document.getElementById("admin").classList.remove("hidden");
-  document.getElementById("addTask").onclick=async()=>{
-    const data={title:document.getElementById("tTitle").value,link:document.getElementById("tLink").value,reward:Number(document.getElementById("tReward").value),time:serverTimestamp()};
-    if(!data.title||!data.reward) return alert("Title ar reward dao");
-    if(document.getElementById("tType").value==="one"){
-      data.userId=document.getElementById("tUser").value.trim();
-      if(!data.userId) return alert("User ID dao");
-      await addDoc(collection(db,"personalTasks"),data);
-    } else await addDoc(collection(db,"tasks"),data);
-    alert("Task add hoise ✅");
-  };
-  onSnapshot(collection(db,"users"),s=>{
-    document.getElementById("users").innerHTML=s.docs.map(d=>`<div class="task"><div>${d.data().name}<br><small>${d.id}</small></div><b>${d.data().points||0} ⭐</b></div>`).join("");
-  });
-  onSnapshot(collection(db,"withdraws"),s=>{
-    document.getElementById("withdraws").innerHTML=s.docs.map(d=>`<div class="task"><div>${d.data().name}<br><small>${d.data().wallet}</small></div><b>${d.data().amount} ⭐</b></div>`).join("")||"Nai";
-  });
-}
-</script>
 </body>
 </html>
